@@ -1,4 +1,4 @@
-"""Trang chủ phần mềm MES giả định. Chạy: streamlit run app.py"""
+"""Trang chủ phần mềm MES giả định. Chạy: streamlit run appp.y"""
 import streamlit as st
 
 from services import kpi
