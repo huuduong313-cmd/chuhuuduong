@@ -41,3 +41,34 @@ else:
     st.dataframe(issues, width="stretch", hide_index=True)
 st.subheader("Tồn kho vật tư")
 st.dataframe(M.get_stock(), width="stretch", hide_index=True)
+with st.expander("Sửa một dòng"):
+    if df.empty:
+        st.info("Bảng hiện chưa có dữ liệu để sửa.")
+    else:
+        key_col = df.columns[0]
+        key = st.selectbox(
+            f"Chọn {key_col} cần sửa",
+            df[key_col].astype(str).tolist(),
+            key="edit_key_select",
+        )
+        # Lấy dòng dữ liệu cũ tương ứng với khóa vừa chọn
+        old_row = df[df[key_col].astype(str) == key].iloc[0]
+
+        with st.form(f"sua_{table}_{key}"):
+            edit_values = {}
+            for c in df.columns:
+                raw_val = old_row[c]
+                old_str = "" if pd.isna(raw_val) else str(raw_val)
+                label = f"{c} :red[*]" if c in required_cols else c
+
+                if c == key_col:
+                    # Khóa chính chỉ hiển thị để xem, không cho sửa trực tiếp
+                    st.text_input(label, value=old_str, disabled=True)
+                else:
+                    edit_values[c] = st.text_input(label, value=old_str)
+
+            if st.form_submit_button("Lưu"):
+                data = {k: (v if v != "" else None) for k, v in edit_values.items()}
+                if show_error(db.update_row, table, key_col, key, data) is not None:
+                    st.success("Đã cập nhật")
+                    st.rerun()
