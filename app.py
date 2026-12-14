@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 """Trang chủ phần mềm MES giả định. Chạy: py -m streamlit run app.py"""
+=======
+"""Trang chủ phần mềm MES giả định. Chạy: streamlit run appp.y"""
+>>>>>>> b2a5f600ea8f98a97f62c616200d16cec2c40bd2
 import streamlit as st
 
 from services import kpi

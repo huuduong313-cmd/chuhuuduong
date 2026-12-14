@@ -1,14 +1,21 @@
+<<<<<<< HEAD
 from datetime import date, datetime, time, timedelta
 import pandas as pd
 import streamlit as st
 
 from services import equipment as E
 from ui import require_role, show_error
+=======
+import streamlit as st
+
+from ui import require_role, show_error  # noqa: F401
+>>>>>>> b2a5f600ea8f98a97f62c616200d16cec2c40bd2
 
 st.set_page_config(page_title="Thiết bị, OEE", layout="wide")
 require_role("Tổ trưởng ca")
 st.title("M6 Thiết bị, dừng máy và OEE")
 
+<<<<<<< HEAD
 
 def _to_datetime(val, fallback: datetime, default_time: time = time.min) -> datetime:
     """Chuyển đổi an toàn date/datetime/chuỗi/None sang datetime."""
@@ -142,3 +149,12 @@ if summary_data is not None:
     st.dataframe(summary_data, width="stretch")
 else:
     st.caption("Chưa có dữ liệu tổng hợp dừng máy.")
+=======
+# TODO Buổi 5: xây dựng trang theo thiết kế giao diện (Bước 5, mục 5):
+# 1. Form ghi dừng máy: thiết bị, bắt đầu, kết thúc, nguyên nhân -> E.record_downtime
+# 2. Khoảng thời gian mặc định E.production_window; biểu đồ cột nhóm A, P, Q, OEE theo trạm (E.oee_all)
+# 3. Bảng E.downtime_summary
+# Gọi hàm nghiệp vụ qua show_error(...) để lỗi quy tắc hiện thành thông báo.
+
+st.info("Trang đang xây dựng (Buổi 5).")
+>>>>>>> b2a5f600ea8f98a97f62c616200d16cec2c40bd2
