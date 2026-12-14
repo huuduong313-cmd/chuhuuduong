@@ -6,7 +6,6 @@ from services.common import minutes_between, to_dt
 
 
 def record_downtime(ma_tb, bat_dau, ket_thuc, ma_nguyen_nhan, ma_lsx=None, ghi_chu=None):
-<<<<<<< HEAD
     """Ghi nhận sự kiện dừng máy sau khi kiểm tra tính hợp lệ thời gian."""
     s_dt = to_dt(bat_dau)
     e_dt = to_dt(ket_thuc)
@@ -36,15 +35,10 @@ def record_downtime(ma_tb, bat_dau, ket_thuc, ma_nguyen_nhan, ma_lsx=None, ghi_c
             ghi_chu,
         ),
     )
-=======
-    # TODO Buổi 4: viết hàm record_downtime theo danh mục hàm (Bước 5, mục 4).
-    raise NotImplementedError("TODO Buổi 4: record_downtime")
->>>>>>> b2a5f600ea8f98a97f62c616200d16cec2c40bd2
 
 
 def downtime_summary():
     """Tổng phút dừng theo trạm và nguyên nhân."""
-<<<<<<< HEAD
     sql = """
         SELECT
             COALESCE(t.ma_tram, tb.ma_tram, dm.ma_tb) AS ma_tram,
@@ -68,10 +62,6 @@ def downtime_summary():
         ORDER BY ma_tram, tong_phut_dung DESC
     """
     return query_df(sql)
-=======
-    # TODO Buổi 5: viết hàm downtime_summary theo danh mục hàm (Bước 5, mục 4).
-    raise NotImplementedError("TODO Buổi 5: downtime_summary")
->>>>>>> b2a5f600ea8f98a97f62c616200d16cec2c40bd2
 
 
 def _overlap(a0, a1, b0, b1):
@@ -80,7 +70,6 @@ def _overlap(a0, a1, b0, b1):
 
 
 def calc_oee(ma_tram, tu, den):
-<<<<<<< HEAD
     """OEE = A x P x Q của một trạm trong khoảng [tu, den]."""
     tu_dt = to_dt(tu)
     den_dt = to_dt(den)
@@ -172,16 +161,6 @@ def calc_oee(ma_tram, tu, den):
         "Q": round(q_val, 4),
         "OEE": oee_val,
     }
-=======
-    """OEE = A x P x Q của một trạm trong khoảng [tu, den].
-
-    Thời gian kế hoạch = (den - tu) trừ bảo trì định kỳ (nhóm 'kế hoạch').
-    A: trừ dừng máy ảnh hưởng 'khả dụng'. P: thời gian chuẩn x sản lượng / thời gian chạy.
-    Q: số đạt / tổng số sản xuất.
-    """
-    # TODO Buổi 5: viết hàm calc_oee theo danh mục hàm (Bước 5, mục 4).
-    raise NotImplementedError("TODO Buổi 5: calc_oee")
->>>>>>> b2a5f600ea8f98a97f62c616200d16cec2c40bd2
 
 
 def oee_all(tu, den):
@@ -192,8 +171,4 @@ def oee_all(tu, den):
 def production_window():
     """Khoảng thời gian từ lúc trạm đầu bắt đầu đến lúc công đoạn cuối kết thúc (mặc định để tính OEE)."""
     r = query_df("SELECT MIN(thoi_diem_bat_dau) a, MAX(thoi_diem_ket_thuc) b FROM nhat_ky_cong_doan")
-<<<<<<< HEAD
     return (r.a[0], r.b[0]) if r.a[0] else (None, None)
-=======
-    return (r.a[0], r.b[0]) if r.a[0] else (None, None)
->>>>>>> b2a5f600ea8f98a97f62c616200d16cec2c40bd2

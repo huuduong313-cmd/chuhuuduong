@@ -1,17 +1,13 @@
 """M7 Báo cáo KPI và xuất báo cáo về ERP."""
-<<<<<<< HEAD
 from datetime import datetime
 from pathlib import Path
 import pandas as pd
 
-=======
->>>>>>> b2a5f600ea8f98a97f62c616200d16cec2c40bd2
 from db.database import fetch_one, query_df
 from services import planning as P
 from services.common import minutes_between, to_dt
 
 
-<<<<<<< HEAD
 def _table_columns(table_name: str) -> set[str]:
     try:
         df = query_df(f"PRAGMA table_info({table_name})")
@@ -157,17 +153,10 @@ def order_results():
         df["dung_han"] = dung_han_list
 
     return df
-=======
-def order_results():
-    """Mỗi lệnh đã xong: thời điểm bắt đầu T1, kết thúc T5, lead time, đúng hạn hay không."""
-    # TODO Buổi 5: viết hàm order_results theo danh mục hàm (Bước 5, mục 4).
-    raise NotImplementedError("TODO Buổi 5: order_results")
->>>>>>> b2a5f600ea8f98a97f62c616200d16cec2c40bd2
 
 
 def kpi_summary():
     """Các chỉ số tổng hợp cho dashboard."""
-<<<<<<< HEAD
     nk_tbl = _find_table(["nhat_ky_cong_doan", "nhat_ky", "work_log"])
     good_qty = 0.0
     bad_qty = 0.0
@@ -226,13 +215,3 @@ def export_erp_report(path="erp_report.csv"):
         df_orders = pd.DataFrame([kpi_summary()])
     df_orders.to_csv(out_file, index=False, encoding="utf-8-sig")
     return str(out_file.resolve())
-=======
-    # TODO Buổi 5: viết hàm kpi_summary theo danh mục hàm (Bước 5, mục 4).
-    raise NotImplementedError("TODO Buổi 5: kpi_summary")
-
-
-def export_erp_report(path):
-    """Xuất báo cáo sản lượng, tiêu hao về ERP giả lập (CSV UTF-8)."""
-    # TODO Buổi 5: viết hàm export_erp_report theo danh mục hàm (Bước 5, mục 4).
-    raise NotImplementedError("TODO Buổi 5: export_erp_report")
->>>>>>> b2a5f600ea8f98a97f62c616200d16cec2c40bd2
